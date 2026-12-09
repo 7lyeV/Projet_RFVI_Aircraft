@@ -1,0 +1,244 @@
+{
+  "env": {
+    "python": "3.13.16",
+    "torch": "2.11.0+cu130",
+    "torchvision": "0.26.0+cu130",
+    "numpy": "2.1.3",
+    "pandas": "2.3.3",
+    "scikit-learn": "1.6.1",
+    "scikit-image": "0.25.2",
+    "ultralytics": "8.4.216",
+    "seed": 42
+  },
+  "dataset": {
+    "classes": 34,
+    "recadrages": {
+      "train": 20281,
+      "validation": 5005,
+      "test": 1791
+    },
+    "ratio_desequilibre_train": 5.456445993031359,
+    "quasi_doublons_test": 105,
+    "quasi_doublons_val": 274
+  },
+  "baseline_classique": {
+    "meilleur_modele": "SVM linéaire · HOG+LBP · α=0.0001",
+    "table_val": [
+      {
+        "model": "SVM linéaire · HOG+LBP · α=0.0001",
+        "accuracy": 0.1946053946053946,
+        "macro_f1": 0.20163241751880945,
+        "seconds": 47.8
+      },
+      {
+        "model": "SVM linéaire · HOG+LBP · α=0.001",
+        "accuracy": 0.20659340659340658,
+        "macro_f1": 0.20025475825622183,
+        "seconds": 33.2
+      },
+      {
+        "model": "SVM linéaire · HOG+LBP · α=1e-05",
+        "accuracy": 0.18861138861138863,
+        "macro_f1": 0.19011270696514493,
+        "seconds": 50.9
+      },
+      {
+        "model": "SVM linéaire · HOG · α=0.0001",
+        "accuracy": 0.1906093906093906,
+        "macro_f1": 0.1841772225771068,
+        "seconds": 47.6
+      },
+      {
+        "model": "SVM linéaire · HOG · α=1e-05",
+        "accuracy": 0.18041958041958042,
+        "macro_f1": 0.17801988532764737,
+        "seconds": 51.3
+      },
+      {
+        "model": "SVM linéaire · HOG · α=0.001",
+        "accuracy": 0.18021978021978022,
+        "macro_f1": 0.17559792530959414,
+        "seconds": 28.9
+      },
+      {
+        "model": "Random Forest · HOG+LBP (ACP 100)",
+        "accuracy": 0.1994005994005994,
+        "macro_f1": 0.16772976602151404,
+        "seconds": 27.8
+      },
+      {
+        "model": "KNN · HOG+LBP (ACP 100) · k=11",
+        "accuracy": 0.1772227772227772,
+        "macro_f1": 0.16386085295206548,
+        "seconds": 0.3
+      },
+      {
+        "model": "KNN · HOG+LBP (ACP 100) · k=3",
+        "accuracy": 0.17042957042957044,
+        "macro_f1": 0.16361820780208353,
+        "seconds": 0.4
+      },
+      {
+        "model": "KNN · HOG+LBP (ACP 100) · k=5",
+        "accuracy": 0.17062937062937064,
+        "macro_f1": 0.16274771370982177,
+        "seconds": 0.3
+      },
+      {
+        "model": "SVM linéaire · LBP · α=1e-05",
+        "accuracy": 0.06833166833166833,
+        "macro_f1": 0.051455585707942564,
+        "seconds": 7.3
+      },
+      {
+        "model": "SVM linéaire · LBP · α=0.001",
+        "accuracy": 0.07852147852147852,
+        "macro_f1": 0.046495137501874936,
+        "seconds": 2.3
+      },
+      {
+        "model": "SVM linéaire · LBP · α=0.0001",
+        "accuracy": 0.046153846153846156,
+        "macro_f1": 0.028809279489011373,
+        "seconds": 6.1
+      }
+    ]
+  },
+  "comparaison_protocole_A": [
+    {
+      "Modèle": "Baseline classique (meilleure sur val.)",
+      "Val. acc.": 0.1946053946053946,
+      "Val. macro-F1": 0.20163241751880945,
+      "Val. top-3": null,
+      "Test acc.": 0.20491345616973758,
+      "Test macro-F1": 0.21199559580277252,
+      "Test top-3": null
+    },
+    {
+      "Modèle": "ResNet50 ImageNet gelé + sonde linéaire",
+      "Val. acc.": 0.5888111888111888,
+      "Val. macro-F1": 0.6084113831114453,
+      "Val. top-3": 0.784015984015984,
+      "Test acc.": 0.6058068118369626,
+      "Test macro-F1": 0.6106846586748502,
+      "Test top-3": 0.7861529871580123
+    },
+    {
+      "Modèle": "DINO ResNet50 gelé + sonde linéaire",
+      "Val. acc.": 0.7074925074925075,
+      "Val. macro-F1": 0.7243435001883709,
+      "Val. top-3": 0.856943056943057,
+      "Test acc.": 0.7297599106644332,
+      "Test macro-F1": 0.7385485872005274,
+      "Test top-3": 0.8754885538805137
+    },
+    {
+      "Modèle": "Autoencodeur (latent 128) + sonde linéaire",
+      "Val. acc.": 0.15384615384615385,
+      "Val. macro-F1": 0.135434712098741,
+      "Val. top-3": 0.2999000999000999,
+      "Test acc.": 0.1624790619765494,
+      "Test macro-F1": 0.13310769666445837,
+      "Test top-3": 0.31714126186487995
+    },
+    {
+      "Modèle": "ResNet50 fine-tuné rééquilibré (modèle final)",
+      "Val. acc.": 0.8763236763236764,
+      "Val. macro-F1": 0.8794574928860408,
+      "Val. top-3": 0.9454545454545454,
+      "Test acc.": 0.8615298715801228,
+      "Test macro-F1": 0.8653345616099463,
+      "Test top-3": 0.9302065884980458
+    },
+    {
+      "Modèle": "Meilleur ensemble sur val. : Stacking (hors-pli, plis groupés)",
+      "Val. acc.": 0.4861138861138861,
+      "Val. macro-F1": 0.5047151329513534,
+      "Val. top-3": 0.6977022977022977,
+      "Test acc.": 0.47794528196538244,
+      "Test macro-F1": 0.4923678698220191,
+      "Test top-3": 0.705750977107761
+    }
+  ],
+  "ensembles_val": {
+    "Bagging (arbres) + OOB": {
+      "accuracy": 0.35064935064935066,
+      "macro_f1": 0.34681278664645476,
+      "top3": 0.5634365634365635,
+      "oob": 0.47961145900103547
+    },
+    "Random Forest + OOB": {
+      "accuracy": 0.4123876123876124,
+      "macro_f1": 0.42437893493594253,
+      "top3": 0.6221778221778221,
+      "oob": 0.5549529115921306
+    },
+    "Gradient boosting (histogrammes)": {
+      "accuracy": 0.42097902097902096,
+      "macro_f1": 0.4396098525295217,
+      "top3": 0.6467532467532467,
+      "oob": null
+    },
+    "Stacking (hors-pli, plis groupés)": {
+      "accuracy": 0.4861138861138861,
+      "macro_f1": 0.5047151329513534,
+      "top3": 0.6977022977022977,
+      "oob": null
+    }
+  },
+  "detection_yolo_test": {
+    "precision": 0.9441568212857666,
+    "recall": 0.843976394814515,
+    "mAP50": 0.9197624100054719,
+    "mAP50_95": 0.7386614178848261
+  },
+  "pipeline_B_C": {
+    "images": 1694,
+    "annotations_total": 3045,
+    "annotations_34_classes": 1791,
+    "detections": 2948,
+    "matched_34_classes": 1556,
+    "missed_34_classes": 235,
+    "unmatched_detections": 274,
+    "detections_on_other_classes": 1118,
+    "B_conditional": {
+      "accuracy": 0.8862467866323908,
+      "macro_f1": 0.8888982378011386,
+      "top3": 0.9575835475578406
+    },
+    "C_end_to_end_accuracy": 0.7699609156895589,
+    "C_global_macro_f1_with_background": 0.5852074300482711,
+    "ece_conditional": 0.0670930145064172
+  },
+  "cbir": {
+    "ResNet50 ImageNet gelé": {
+      "P@1": 0.41596874594688416,
+      "P@5": 0.3153545558452606,
+      "P@10": 0.2744276821613312,
+      "Hit@5": 0.6683416962623596,
+      "mAP": 0.06744274497032166
+    },
+    "DINO ResNet50 gelé": {
+      "P@1": 0.4812953770160675,
+      "P@5": 0.3609156906604767,
+      "P@10": 0.3073701858520508,
+      "Hit@5": 0.7225013971328735,
+      "mAP": 0.06647352129220963
+    },
+    "Autoencodeur": {
+      "P@1": 0.27973198890686035,
+      "P@5": 0.1907314509153366,
+      "P@10": 0.15538804233074188,
+      "Hit@5": 0.481853723526001,
+      "mAP": 0.04733403027057648
+    },
+    "ResNet50 fine-tuné": {
+      "P@1": 0.8743718862533569,
+      "P@5": 0.8630931973457336,
+      "P@10": 0.8598548769950867,
+      "Hit@5": 0.9067559838294983,
+      "mAP": 0.7990382313728333
+    }
+  },
+  "calibration_ECE_protocole_A": 0.08092855578491238
+}
